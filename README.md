@@ -68,7 +68,8 @@ The same workspace in two more themes. Select an image to open it at full size.
   </tr>
 </table>
 
-These images were captured from the native macOS app with fictional connections and demo data.
+These images are from a local 0.1.8 preview of the native macOS app, using fictional connections
+and demo data. Check GitHub Releases for the current downloadable version.
 
 Choose a theme under **Preferences → Appearance → Theme**:
 
