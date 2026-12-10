@@ -4,6 +4,27 @@ All notable changes to this project are documented here. The format is based on
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project aims to follow
 [Semantic Versioning](https://semver.org/).
 
+## [0.1.6](https://github.com/bbjansen/simpleton/compare/v0.1.5...v0.1.6) (2026-12-10)
+
+
+### Features
+
+* **release:** dual-arch builds (universal + arm64) with per-lane feeds ([#72](https://github.com/bbjansen/simpleton/issues/72)) ([1024aa4](https://github.com/bbjansen/simpleton/commit/1024aa4a3b2965a2b809d5122353f6e19e1ab659))
+
+
+### Bug Fixes
+
+* **ci:** attach release artifact via gh CLI (explicit tag) ([b406849](https://github.com/bbjansen/simpleton/commit/b4068495a9c5a678bcbf5bdafb4014d273d5ae68))
+* **ci:** attach release artifact via gh CLI with explicit tag ([cd70ac7](https://github.com/bbjansen/simpleton/commit/cd70ac7cdf7c2ad54fbe5f98a90eac6a38997dd0))
+* **ci:** build on release-please releases_created + manual release dispatch ([b9633a3](https://github.com/bbjansen/simpleton/commit/b9633a3566d5101081c7fdac089477f9b0e52d80))
+* **ci:** build release with swiftbuild so app resources resolve (fixes launch crash) ([3292a9a](https://github.com/bbjansen/simpleton/commit/3292a9a03b4f2d3d905cc8af7cb974e79ff82e4f))
+* **ci:** build release with swiftbuild so app resources resolve at launch ([4529b08](https://github.com/bbjansen/simpleton/commit/4529b0817842262e5daa405b2e006f7f9602c5b9))
+* **ci:** shim metal for swiftbuild release so SwiftTerm compiles on CI ([21666e7](https://github.com/bbjansen/simpleton/commit/21666e757410da4ce3f7378c89a9d3e29ccdc9db))
+* **ci:** shim metal for the swiftbuild release build so it compiles on CI ([046d4a1](https://github.com/bbjansen/simpleton/commit/046d4a1af54ed027381dfd372c03f26b724a47b6))
+* **ci:** trigger release build on releases_created + add manual dispatch ([0c2ccd5](https://github.com/bbjansen/simpleton/commit/0c2ccd59cac4135e8d8416096bd4c62c92eea30d))
+* **release:** add [@executable](https://github.com/executable)_path rpath so the app finds Sparkle ([#71](https://github.com/bbjansen/simpleton/issues/71)) ([5cebc75](https://github.com/bbjansen/simpleton/commit/5cebc75e139e5270fb2b08ca872b46c4c64e8b0a))
+* **release:** build release via xcodebuild so the .app launches ([#70](https://github.com/bbjansen/simpleton/issues/70)) ([69bd0bd](https://github.com/bbjansen/simpleton/commit/69bd0bd6ef8802813aafeb282c1d016ed3536ab1))
+
 ## [0.1.5](https://github.com/bbjansen/simpleton/compare/v0.1.4...v0.1.5) (2026-10-29)
 
 
