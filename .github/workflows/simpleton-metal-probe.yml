@@ -1,0 +1,68 @@
+name: Simpleton Metal compiler probe
+
+on:
+  push:
+    branches:
+      - qa/metal-probe-20261211
+    paths:
+      - .github/workflows/simpleton-metal-probe.yml
+
+permissions: {}
+
+jobs:
+  metal-probe:
+    if: >-
+      github.repository == 'bbj-systems/simpleton' &&
+      github.event_name == 'push' &&
+      github.ref == 'refs/heads/qa/metal-probe-20261211' &&
+      github.event.created && !github.event.deleted &&
+      github.run_attempt == '1'
+    runs-on: macos-26
+    timeout-minutes: 5
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.5.app/Contents/Developer
+    steps:
+      - name: Compile and link an inert Metal shader
+        shell: bash
+        run: |
+          set -euo pipefail
+          printf 'Probed commit: %s\n' "$GITHUB_SHA"
+          printf 'Runner image: %s %s\n' "$(printenv ImageOS || printf unknown)" "$(printenv ImageVersion || printf unknown)"
+          if [[ "$(uname -m)" != 'arm64' ]]; then
+            echo 'Probe refused: expected an arm64 runner.' >&2
+            exit 1
+          fi
+          xcode_version=$(xcodebuild -version)
+          printf '%s\n' "$xcode_version"
+          if ! grep -Fxq 'Xcode 26.5' <<< "$xcode_version" || ! grep -Fxq 'Build version 17F42' <<< "$xcode_version"; then
+            echo 'Probe refused: expected Xcode 26.5 build 17F42.' >&2
+            exit 1
+          fi
+          if [[ "$(xcrun --sdk macosx --show-sdk-version)" != '26.5' ]]; then
+            echo 'Probe refused: expected macOS SDK 26.5.' >&2
+            exit 1
+          fi
+          swift --version
+          work=$(mktemp -d "$RUNNER_TEMP/simpleton-metal.XXXXXX")
+          cat > "$work/probe.metal" <<'METAL'
+          #include <metal_stdlib>
+          using namespace metal;
+          kernel void simpleton_probe(device uint *out [[buffer(0)]], uint tid [[thread_position_in_grid]]) {
+            out[tid] = tid;
+          }
+          METAL
+          if ! xcrun --sdk macosx metal -c "$work/probe.metal" -o "$work/probe.air"; then
+            echo 'Probe failed: Metal compiler did not compile the fixture.' >&2
+            exit 1
+          fi
+          test -s "$work/probe.air"
+          if ! xcrun --sdk macosx metallib "$work/probe.air" -o "$work/probe.metallib"; then
+            echo 'Probe failed: metallib did not link the fixture.' >&2
+            exit 1
+          fi
+          if [[ ! -s "$work/probe.metallib" ]]; then
+            echo 'Probe failed: no nonempty metallib output.' >&2
+            exit 1
+          fi
+          file "$work/probe.metallib"
+          shasum -a 256 "$work/probe.metallib"
